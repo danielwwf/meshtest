@@ -66,6 +66,18 @@ Cold-state reads (random real accounts instead of a warm handful) trigger
 same accounts answer fine. Points at the relay↔node state-fetch path under
 parallel cold misses, not at account data itself.
 
+Sawtooth limit run (replay mix, via CDN edge, 3 cycles + 60 s confirm):
+
+- **Sustained: 25 RPC/s clean** (100% success, p95 250 ms, confirmed hold)
+- First breaking point: 18–29 RPC/s (cold caches break earlier)
+- For scale: the reference cluster held 97.6% success at 500/s of the exact
+  same replay profile from the same generator — a ~20x headroom gap on
+  realistic traffic.
+
+For contrast, the `heavy` mix (same call classes, five warm high-activity
+accounts) sustains 3,420/s on the mesh. The gap between 3,420/s warm and
+25/s cold is the cost of uncached state fetches on the relay↔node path.
+
 ## 6. Protocol trivia worth knowing
 
 The cluster's reporting-mode backends answer `ledger_current` with the
